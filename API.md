@@ -1637,7 +1637,7 @@ sequenceDiagram
 
     CLI->>Srv: POST /sat-file/images/stamp { cfs_session_name }
     Srv->>BE: SatTrait::apply_sat_image_stamp_from_session
-    Srv-->>CLI: 200 Image (id captured into CLI's ref_lookup; manta.image_session.* now patched)
+    Srv-->>CLI: 200 Image (id captured into CLI's ref_lookup, manta.image_session.* now patched)
   end
 
   loop per SessionTemplate element
