@@ -255,6 +255,10 @@ fn main() {
 /// [`run_server`]. Errors propagate to [`main`] for display.
 fn run() -> core::result::Result<(), Box<dyn std::error::Error>> {
   // Install ring as the rustls CryptoProvider before any TLS code runs.
+  // rustls >= 0.23.48 deprecates the ring provider only because it lacks
+  // post-quantum key exchange; it remains supported. Moving to aws-lc-rs
+  // (rustls's default, PQ-capable) is a separate decision.
+  #[allow(deprecated)]
   rustls::crypto::ring::default_provider()
     .install_default()
     .ok();
