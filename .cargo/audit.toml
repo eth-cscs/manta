@@ -21,4 +21,12 @@ ignore = [
   "RUSTSEC-2026-0387", # crypto-bigint 0.5: secret-dependent timing.
                        # Fixed in 0.7.6; drop once an openidconnect release
                        # pulls it in (RustCrypto elliptic-curve 0.14).
+  # kube-client 2.0.1, pulled in by csm-rs (`k8s-console` feature) for
+  # manta-server. The bug is confined to kube's `openssl-tls` backend;
+  # csm-rs builds kube with the default `rustls-tls`, and `openssl` is
+  # not in manta-server's dependency tree at all, so the vulnerable
+  # code is never compiled. Drop once a csm-rs release moves to
+  # kube >= 4.2.1 (or >= 5.2.0).
+  "RUSTSEC-2026-0600", # kube-client openssl-tls trusts OpenSSL's default
+                       # CA store alongside the configured cluster CA.
 ]
