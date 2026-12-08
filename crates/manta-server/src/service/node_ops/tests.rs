@@ -243,12 +243,13 @@ async fn hosts_expression_invalid_input() {
 }
 
 #[tokio::test]
-async fn hosts_expression_nid_no_metadata_match_returns_error() {
-  // All NIDs are valid but none match the metadata -> empty -> error
+async fn hosts_expression_nid_no_metadata_match_returns_empty() {
+  // All NIDs are valid but none match the metadata -> empty list, not an
+  // error; the caller decides how to handle an empty selection.
   let metadata = vec![make_component("x1000c0s0b0n0", Some(99))];
   let result =
-    from_hosts_expression_to_xname_vec("nid000001", false, &metadata);
-  assert!(result.is_err());
+    from_hosts_expression_to_xname_vec("nid000001", false, &metadata).unwrap();
+  assert!(result.is_empty());
 }
 
 #[tokio::test]

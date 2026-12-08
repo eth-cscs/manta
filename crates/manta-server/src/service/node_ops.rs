@@ -232,9 +232,11 @@ pub async fn from_user_hosts_expression_to_xname_vec(
 /// - [`Error::InvalidNodeId`] when `hostlist_parser::parse` cannot
 ///   tokenize the input.
 /// - [`Error::BadRequest`] when the expanded list is neither all-NID
-///   nor all-xname, or when the final xname set is empty (either
-///   because the expression resolved to nothing, or because the
-///   parser rejected the input).
+///   nor all-xname, or when the parser rejected the input.
+///
+/// An expression that is valid but matches no known node is not an
+/// error: it returns an empty `Vec`, and the caller decides how to
+/// handle it.
 pub fn from_hosts_expression_to_xname_vec(
   user_input: &str,
   is_include_siblings: bool,
