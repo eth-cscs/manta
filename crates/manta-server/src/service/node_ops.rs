@@ -264,7 +264,6 @@ pub fn from_hosts_expression_to_xname_vec(
             .to_string(),
         ));
       };
-
       xname_vec
     }
     Err(e) => {
@@ -273,13 +272,6 @@ pub fn from_hosts_expression_to_xname_vec(
       )));
     }
   };
-
-  if xname_vec.is_empty() {
-    return Err(Error::BadRequest(
-      "Could not parse user input as a list of nodes from a hostlist or regex expression."
-        .to_string(),
-    ));
-  }
 
   // Include siblings if requested
   let xname_vec: Vec<String> = if is_include_siblings {
