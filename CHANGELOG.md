@@ -2,6 +2,39 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0-beta.69] - 2026-12-15
+
+### Bug Fixes
+
+- Bump self_update to 1.3 to drop vulnerable quick-xml
+- API.md
+- Allow deprecated rustls ring provider
+- Bump ochami-rs to beta.21 and allow empty hosts expression results
+
+### Documentation
+
+- Sync reference docs with the code (#114)
+- Stop quoting the toolchain version in CLAUDE.md
+- Update hosts expression doc and test for empty results
+
+### Features
+
+- Audit every mutating request to Kafka (#116)
+
+### Miscellaneous Tasks
+
+- Regenerate OpenAPI spec + man pages + shell completions
+- Bump Rust toolchain to 1.99.1
+- Ignore build-time zip advisories, drop stale entries
+- Move images to Debian trixie, drop unused runtime libs
+- Update smoke-test comment after runtime-lib cleanup
+- Update rust toolchain version to 1.100.0
+- Ignore RUSTSEC-2026-0600 (kube-client openssl-tls)
+
+### Styling
+
+- Apply rustfmt [skip ci]
+
 ## [2.0.0-beta.68] - 2026-08-12
 
 ### Miscellaneous Tasks
